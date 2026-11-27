@@ -1,14 +1,15 @@
 ---
 name: setup-project
-description: Configure a new or existing repository with the standard CLAUDE.md (from the personal template) and a project-customized Conventional Commits skill. USE WHEN the user asks to set up, configure, initialize, or bootstrap a project's Claude config.
+description: Configure a new or existing repository with the standard CLAUDE.md (from the personal template), a project-customized Conventional Commits skill, and Antigravity wiring (AGENTS.md symlink and .agents/skills.json). USE WHEN the user asks to set up, configure, initialize, or bootstrap a project's Claude or Antigravity config.
 ---
 
 # Setup Project
 
-Configure the current repository with two things:
+Configure the current repository with three things:
 
 1. A `CLAUDE.md` based on the personal template.
 2. A project-scoped `commit-message` skill whose scopes are tailored to this repo.
+3. Antigravity wiring (`AGENTS.md` symlinked to `CLAUDE.md` and `.agents/skills.json` pointing to `.claude/skills`).
 
 Propose drafts and get confirmation before writing files. Never overwrite an existing file without asking.
 
@@ -45,6 +46,23 @@ Ask whether the project uses a ticket-reference convention (e.g. `FW-123`); if s
 
 Set the generated file's frontmatter `name` to `commit-message` so it overrides the global skill inside this repo.
 
-## 4. Finish
+## 4. Wire up Antigravity
 
-State the paths of the files created or modified, and note that `CLAUDE.md` and `.claude/skills/commit-message/SKILL.md` should be committed to share them with the team. Do not run the commit yourself.
+Configure the repository so Antigravity loads the same rules and skills:
+
+- Symlink `<root>/AGENTS.md` to `CLAUDE.md` (relative target `CLAUDE.md`). If `AGENTS.md` already exists, ask before overwriting.
+- Create `<root>/.agents/skills.json` pointing to `.claude/skills` (if it already exists, merge the entry or ask before overwriting):
+
+  ```json
+  {
+    "entries": [
+      {
+        "path": ".claude/skills"
+      }
+    ]
+  }
+  ```
+
+## 5. Finish
+
+State the paths of the files created or modified, and note that `CLAUDE.md`, `AGENTS.md`, `.claude/skills/commit-message/SKILL.md`, and `.agents/skills.json` should be committed to share them with the team. Do not run the commit yourself.
