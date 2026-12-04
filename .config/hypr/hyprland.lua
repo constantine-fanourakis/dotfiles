@@ -306,6 +306,12 @@ hl.bind(mainMod .. " + SPACE",     hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + E",         hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + W",         hl.dsp.exec_cmd("/home/kalidasa/.config/hypr/scripts/window-switcher.sh"))
 hl.bind(mainMod .. " + ESCAPE",    hl.dsp.exec_cmd("hyprlock"))
+-- SwitchToGreeter does not lock the current VT, so lock first and wait for
+-- hyprlock to grab the session lock before switching away. locked = true also
+-- allows switching to the greeter from an already-locked screen.
+hl.bind(mainMod .. " + SHIFT + ESCAPE", hl.dsp.exec_cmd(
+    "sh -c 'loginctl lock-session && sleep 0.5 && busctl call org.freedesktop.DisplayManager \"${XDG_SEAT_PATH:-/org/freedesktop/DisplayManager/Seat0}\" org.freedesktop.DisplayManager.Seat SwitchToGreeter'"),
+    { locked = true })
 
 -- Window management
 hl.bind(mainMod .. " + Q",         hl.dsp.window.close())
