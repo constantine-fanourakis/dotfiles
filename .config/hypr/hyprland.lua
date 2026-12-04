@@ -313,7 +313,6 @@ hl.bind(mainMod .. " + B",         hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + V",         hl.dsp.exec_cmd(
     "sh -c 'cliphist list | fuzzel --dmenu | cliphist decode | wl-copy'"))
 hl.bind(mainMod .. " + F",         hl.dsp.window.fullscreen())
-hl.bind(mainMod .. " + P",         hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + BACKSLASH", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exit())
 
@@ -376,8 +375,9 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Screenshots (grim + slurp); both copy to clipboard AND save to ~/Pictures/Screenshots
-hl.bind("PRINT",           hl.dsp.exec_cmd("/home/kalidasa/.config/hypr/scripts/screenshot.sh output"))
-hl.bind("SHIFT + PRINT",   hl.dsp.exec_cmd("/home/kalidasa/.config/hypr/scripts/screenshot.sh region"))
+hl.bind("PRINT",                   hl.dsp.exec_cmd("/home/kalidasa/.config/hypr/scripts/screenshot.sh output"))
+hl.bind("SHIFT + PRINT",           hl.dsp.exec_cmd("/home/kalidasa/.config/hypr/scripts/screenshot.sh region"))
+hl.bind(mainMod .. " + P",         hl.dsp.exec_cmd("/home/kalidasa/.config/hypr/scripts/screenshot.sh output"))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("/home/kalidasa/.config/hypr/scripts/screenshot.sh region"))
 
 -- Volume / brightness / media (work while screen is locked)
