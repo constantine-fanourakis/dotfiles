@@ -1,18 +1,27 @@
 {
+  "rex-session-start": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "if [ -n \"$REX_BLOCK\" ] && command -v jq >/dev/null 2>&1 && out=$(rex __internal session-start --agent claude --feature-session-naming=false </dev/null 2>/dev/null) && [ -n \"$out\" ]; then printf '%s' \"$out\" | jq -Rs '{injectSteps: [{systemMessage: {systemMessage: .}}]}'; else printf '{}\\n'; fi",
+        "timeout": 5
+      }
+    ]
+  },
   "workmux-status": {
     "PreInvocation": [
       {
-        "command": "workmux register-agent >/dev/null 2>&1 || true; printf '{}\\n'",
+        "command": "if [ -n \"$TMUX\" ]; then workmux register-agent >/dev/null 2>&1 || true; fi; printf '{}\\n'",
         "type": "command"
       },
       {
-        "command": "workmux set-window-status working >/dev/null 2>&1 || true; printf '{}\\n'",
+        "command": "if [ -n \"$TMUX\" ]; then workmux set-window-status working >/dev/null 2>&1 || true; fi; printf '{}\\n'",
         "type": "command"
       }
     ],
     "Stop": [
       {
-        "command": "workmux set-window-status done >/dev/null 2>&1 || true; printf '{}\\n'",
+        "command": "if [ -n \"$TMUX\" ]; then workmux set-window-status done >/dev/null 2>&1 || true; fi; printf '{}\\n'",
         "type": "command"
       }
     ]
